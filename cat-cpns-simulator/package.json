@@ -1,0 +1,11 @@
+{
+  "name": "cat-cpns-simulator",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Simulasi CAT SKD CPNS berbasis browser (HTML, CSS, Vanilla JS, IndexedDB). package.json hanya dipakai untuk menjalankan unit test; aplikasi tidak membutuhkan Node.js.",
+  "type": "module",
+  "scripts": {
+    "start": "python3 -m http.server 8080",
+    "test": "node --test tests/"
+  }
+}

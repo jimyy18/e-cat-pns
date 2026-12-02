@@ -1,0 +1,83 @@
+{
+  "schemaVersion": 2,
+  "disclaimer": "Soal latihan buatan penyusun untuk simulasi pribadi. Bukan soal resmi BKN dan bukan bocoran soal ujian.",
+  "generator": "tools/question-bank/build.py",
+  "totals": {
+    "TWK": 150,
+    "TIU": 175,
+    "TKP": 225,
+    "ALL": 550
+  },
+  "topics": {
+    "TWK": {
+      "Pilar Negara": 35,
+      "Nasionalisme": 30,
+      "Integritas": 30,
+      "Bela Negara": 30,
+      "Bahasa Negara": 25
+    },
+    "TIU": {
+      "Analogi verbal": 25,
+      "Silogisme": 25,
+      "Analitis": 25,
+      "Numerik": 35,
+      "Deret angka": 25,
+      "Perbandingan kuantitatif": 20,
+      "Figural": 20
+    },
+    "TKP": {
+      "Pelayanan Publik": 40,
+      "Jejaring Kerja": 30,
+      "Sosial Budaya": 30,
+      "Teknologi Informasi": 30,
+      "Profesionalisme": 35,
+      "Adaptasi": 25,
+      "Integritas": 35
+    }
+  },
+  "difficulty": {
+    "TWK": {
+      "easy": 50,
+      "medium": 85,
+      "hard": 15
+    },
+    "TIU": {
+      "easy": 50,
+      "medium": 89,
+      "hard": 36
+    },
+    "TKP": {
+      "medium": 124,
+      "hard": 52,
+      "easy": 49
+    }
+  },
+  "reviewStatus": {
+    "approved": 547,
+    "needs_review": 3
+  },
+  "needsReview": [
+    {
+      "id": "TWK-103",
+      "topic": "Integritas",
+      "source": "Peraturan KPK tentang Pelaporan Gratifikasi (Nomor 2 Tahun 2019)"
+    },
+    {
+      "id": "TWK-104",
+      "topic": "Integritas",
+      "source": "PP Nomor 94 Tahun 2021 tentang Disiplin PNS"
+    },
+    {
+      "id": "TWK-131",
+      "topic": "Bela Negara",
+      "source": "UU Nomor 23 Tahun 2019 tentang PSDN untuk Pertahanan Negara"
+    }
+  ],
+  "fields": {
+    "source": "Rujukan yang dipakai penyusun untuk memverifikasi soal.",
+    "reviewStatus": "approved = sudah diverifikasi penyusun; needs_review = perlu dicek ulang dengan sumber primer.",
+    "figureSvg": "Gambar soal figural (SVG inline, tanpa script).",
+    "figureAlt": "Deskripsi teks gambar soal untuk pembaca layar.",
+    "options[].svg": "Gambar opsi figural (SVG); options[].text menjadi teks alternatifnya."
+  }
+}
