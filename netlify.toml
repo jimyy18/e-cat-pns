@@ -1,0 +1,5 @@
+# Aplikasi statis berada di subfolder, bukan di root repositori.
+[build]
+  base = "cat-cpns-simulator"
+  publish = "."
+  command = ""
