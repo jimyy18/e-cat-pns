@@ -1,4 +1,4 @@
-import { APP_INFO, ATTEMPT_STATUS, CATEGORY_KEYS, CATEGORY_LABELS, SIMULATION_CONFIG, SUBMIT_REASON } from '../config.js';
+import { ATTEMPT_STATUS, CATEGORY_KEYS, CATEGORY_LABELS, REGULATION_CONFIG, SIMULATION_CONFIG, SUBMIT_REASON } from '../config.js';
 import { cancelAttempt, isAttemptExpired } from '../services/exam.service.js';
 import { loadQuestionBank } from '../services/question.service.js';
 import { clearAllAttempts, getAllAttempts, getAnswers, getResult } from '../services/storage.service.js';
@@ -30,7 +30,7 @@ function renderActiveSession(attempt, answeredCount) {
 function renderHistory(attempts, resultsById) {
   const finished = attempts.filter((attempt) => attempt.status === ATTEMPT_STATUS.SUBMITTED).slice(0, HISTORY_LIMIT);
   if (!finished.length) {
-    return '<p class="muted">Belum ada riwayat simulasi. Mulai simulasi pertama Anda.</p>';
+    return '<div class="empty-state"><p><strong>Belum ada riwayat simulasi.</strong></p><p class="small">Hasil setiap simulasi yang Anda selesaikan akan muncul di sini.</p></div>';
   }
   const rows = finished
     .map((attempt) => {
@@ -70,7 +70,7 @@ function renderBankStatus(bank, error) {
   const rows = bank.quota.details
     .map(
       (detail) =>
-        `<li class="${detail.sufficient ? 'text-success' : 'text-danger'}">${detail.category}: ${detail.available} soal valid (butuh ${detail.required}) ${detail.sufficient ? '✓' : '✗'}</li>`,
+        `<li class="bank-row${detail.sufficient ? '' : ' is-short'}"><span class="bank-row__icon" aria-hidden="true">${detail.sufficient ? '✓' : '!'}</span><span>${detail.category}: <strong>${detail.available}</strong> soal valid <span class="muted">(butuh ${detail.required})</span></span></li>`,
     )
     .join('');
   const sourceNote = bank.source === 'cache' ? '<p class="small text-warning">Memakai cache bank soal di perangkat.</p>' : '';
@@ -82,7 +82,7 @@ function renderBankStatus(bank, error) {
         details: bank.errors.slice(0, 10),
       })
     : '';
-  return `<ul class="plain-list small">${rows}</ul>${sourceNote}${errorBlock}`;
+  return `<ul class="bank-list">${rows}</ul>${sourceNote}${errorBlock}`;
 }
 
 /**
@@ -91,38 +91,49 @@ function renderBankStatus(bank, error) {
  */
 export async function renderHomePage(root, { navigate, consumeFlash }) {
   const flash = consumeFlash();
-  const categoryInfo = CATEGORY_KEYS.map(
+  const maxScore = CATEGORY_KEYS.reduce((sum, category) => {
+    const rule = REGULATION_CONFIG.scoringRules[category];
+    return sum + SIMULATION_CONFIG.categories[category] * (rule.type === 'binary' ? rule.correctPoints : rule.maxWeight);
+  }, 0);
+  const composition = CATEGORY_KEYS.map(
     (category) => `
-      <div class="stat-card">
-        <span class="stat-card__value">${SIMULATION_CONFIG.categories[category]}</span>
-        <span class="stat-card__label">${category}<small>${CATEGORY_LABELS[category]}</small></span>
-      </div>`,
+      <li>
+        <span class="chip chip--${category.toLowerCase()}">${category}</span>
+        <span>${CATEGORY_LABELS[category]}</span>
+        <strong>${SIMULATION_CONFIG.categories[category]} <small>soal</small></strong>
+      </li>`,
   ).join('');
 
   root.innerHTML = `
     <div class="page page--home">
       ${flash ? renderAlert({ type: flash.type ?? 'info', title: flash.title ?? 'Informasi', message: flash.message }) : ''}
       <section class="hero">
-        <p class="eyebrow">Simulasi SKD CPNS ${SIMULATION_CONFIG.year}</p>
-        <h1>${escapeHtml(APP_INFO.name)}</h1>
-        <p class="hero__lead">Latihan Seleksi Kompetensi Dasar dengan mekanisme menyerupai Computer Assisted Test: timer berjalan, soal dan pilihan diacak, jawaban tersimpan otomatis, dan hasil dihitung langsung.</p>
-        <div class="stat-grid">
-          <div class="stat-card stat-card--primary">
-            <span class="stat-card__value">${SIMULATION_CONFIG.totalQuestions}</span>
-            <span class="stat-card__label">Total soal</span>
-          </div>
-          <div class="stat-card stat-card--primary">
-            <span class="stat-card__value">${Math.round(SIMULATION_CONFIG.duration / 60)}</span>
-            <span class="stat-card__label">Menit (${formatDuration(SIMULATION_CONFIG.duration)})</span>
-          </div>
-          ${categoryInfo}
+        <div class="hero__content">
+          <p class="eyebrow">Simulasi SKD CPNS ${SIMULATION_CONFIG.year}</p>
+          <h1>Latihan Seleksi Kompetensi Dasar dengan sistem CAT</h1>
+          <p class="hero__lead">Kerjakan TWK, TIU, dan TKP dalam satu sesi berwaktu, lalu pelajari pembahasan setiap soal untuk mengukur kesiapan Anda.</p>
+          <ul class="hero__features">
+            <li>Timer berjalan seperti ujian sebenarnya</li>
+            <li>Soal dan pilihan jawaban diacak</li>
+            <li>Jawaban tersimpan otomatis</li>
+            <li>Nilai &amp; pembahasan langsung tersedia</li>
+          </ul>
+          <div data-region="primary-action" class="button-row"></div>
         </div>
-        <div data-region="primary-action" class="button-row"></div>
+        <aside class="hero__panel" aria-labelledby="composition-title">
+          <h2 id="composition-title" class="hero__panel-title">Komposisi ujian</h2>
+          <ul class="composition">${composition}</ul>
+          <dl class="hero__totals">
+            <div><dt>Total soal</dt><dd>${SIMULATION_CONFIG.totalQuestions}</dd></div>
+            <div><dt>Durasi</dt><dd>${Math.round(SIMULATION_CONFIG.duration / 60)} mnt</dd></div>
+            <div><dt>Nilai maks</dt><dd>${maxScore}</dd></div>
+          </dl>
+        </aside>
       </section>
 
       <div data-region="active-session"></div>
 
-      <div class="two-col">
+      <div class="two-col two-col--wide-left">
         <section class="card" aria-labelledby="history-title">
           <h2 id="history-title" class="card__title">Riwayat simulasi</h2>
           <div data-region="history"><p class="muted">Memuat riwayat…</p></div>
@@ -132,7 +143,6 @@ export async function renderHomePage(root, { navigate, consumeFlash }) {
           <div data-region="bank"><p class="muted">Memeriksa bank soal…</p></div>
         </section>
       </div>
-      <p class="disclaimer small muted">${escapeHtml(APP_INFO.disclaimer)}</p>
     </div>`;
 
   const primaryAction = root.querySelector('[data-region="primary-action"]');

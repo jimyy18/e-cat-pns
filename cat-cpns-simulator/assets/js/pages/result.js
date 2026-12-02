@@ -67,7 +67,7 @@ function renderCategoryCards(result) {
           ? `<span class="badge badge--success">Memenuhi (≥ ${evaluation.threshold})</span>`
           : `<span class="badge badge--danger">Kurang ${evaluation.gap} poin (PG ${evaluation.threshold})</span>`;
     return `
-      <section class="score-card">
+      <section class="score-card score-card--${category.toLowerCase()}">
         <header>
           <span class="chip chip--${category.toLowerCase()}">${category}</span>
           <span class="small muted">${CATEGORY_LABELS[category]}</span>

@@ -4,14 +4,26 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Simulasi SKD CPNS (TWK, TIU, TKP) berbasis Computer Assisted Test untuk latihan pribadi.">
-  <meta name="theme-color" content="#1d4ed8">
+  <meta name="theme-color" content="#0b1f3a">
   <title>CAT CPNS Simulator</title>
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231d4ed8'/%3E%3Ctext x='16' y='21' font-family='Arial' font-size='11' font-weight='700' fill='white' text-anchor='middle'%3ECAT%3C/text%3E%3C/svg%3E">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230b1f3a'/%3E%3Ctext x='16' y='21' font-family='Arial' font-size='11' font-weight='700' fill='white' text-anchor='middle'%3ECAT%3C/text%3E%3C/svg%3E">
   <link rel="stylesheet" href="assets/css/style.css">
   <link rel="stylesheet" href="assets/css/exam.css">
   <link rel="stylesheet" href="assets/css/responsive.css">
 </head>
 <body>
+  <header class="app-header">
+    <div class="app-header__inner">
+      <a class="app-brand" href="#/" aria-label="CAT CPNS Simulator, ke beranda">
+        <span class="brand-mark" aria-hidden="true">CAT</span>
+        <span class="app-brand__text"><strong>CAT CPNS Simulator</strong><small>Simulasi SKD · Mode latihan</small></span>
+      </a>
+      <nav class="app-nav" aria-label="Menu utama">
+        <a href="#/" data-nav="home">Beranda</a>
+        <a href="#/instruction" data-nav="instruction">Petunjuk</a>
+      </nav>
+    </div>
+  </header>
   <div id="app" aria-live="polite">
     <div id="boot-fallback" class="page">
       <div class="alert alert--warning">
@@ -22,6 +34,11 @@
       </div>
     </div>
   </div>
+  <footer class="app-footer">
+    <div class="app-footer__inner">
+      <span data-role="disclaimer">Aplikasi latihan pribadi. Soal disusun mandiri untuk latihan dan bukan soal resmi maupun bocoran BKN.</span>
+    </div>
+  </footer>
   <noscript><p class="page">Aplikasi ini membutuhkan JavaScript.</p></noscript>
   <script type="module" src="assets/js/app.js"></script>
 </body>

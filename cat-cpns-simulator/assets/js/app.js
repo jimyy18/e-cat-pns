@@ -139,6 +139,8 @@ async function offerResumeIfNeeded() {
 
 async function boot() {
   document.getElementById('boot-fallback')?.remove();
+  const disclaimer = document.querySelector('[data-role="disclaimer"]');
+  if (disclaimer) disclaimer.textContent = APP_INFO.disclaimer;
 
   try {
     await initializeDB();
